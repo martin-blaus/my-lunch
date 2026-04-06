@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Plus, Search, UtensilsCrossed } from "lucide-react";
-import type { Meal } from "@/lib/types";
+import type { Meal, MealIngredient } from "@/lib/types";
 import { usePantry } from "@/hooks/usePantry";
 
 export function MisComidas() {
@@ -38,7 +38,7 @@ export function MisComidas() {
       result = result.filter(
         (m) =>
           m.name.toLowerCase().includes(q) ||
-          m.ingredients.some((i) => i.includes(q)),
+          m.ingredients.some((i) => i.name.includes(q)),
       );
     }
     if (selectedTag) {
@@ -49,7 +49,7 @@ export function MisComidas() {
 
   const handleSubmit = async (data: {
     name: string;
-    ingredients: string[];
+    ingredients: MealIngredient[];
     tags: string[];
   }) => {
     if (editing) {

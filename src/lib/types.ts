@@ -1,10 +1,19 @@
 import type { Timestamp } from "firebase/firestore";
 import type { DayKey } from "./utils";
 
+export const UNITS = ["g", "kg", "ml", "l", "unidades", "tazas", "cucharadas"] as const;
+export type Unit = (typeof UNITS)[number];
+
+export interface MealIngredient {
+  name: string;
+  amount?: number;
+  unit?: Unit;
+}
+
 export interface Meal {
   id: string;
   name: string;
-  ingredients: string[];
+  ingredients: MealIngredient[];
   tags: string[];
   isFavorite: boolean;
   lastCookedAt: Timestamp | null;
@@ -15,7 +24,8 @@ export interface PantryItem {
   id: string;
   name: string;
   category: IngredientCategory;
-  available: boolean;
+  amount: number;
+  unit: Unit;
   updatedAt: Timestamp;
 }
 
@@ -58,14 +68,5 @@ export interface ShoppingList {
   id: string;
   weekId: string;
   items: ShoppingItem[];
-  createdAt: Timestamp;
-}
-
-export interface MealHistory {
-  id: string;
-  mealId: string;
-  mealName: string;
-  date: string;
-  slot: "almuerzo" | "cena";
   createdAt: Timestamp;
 }

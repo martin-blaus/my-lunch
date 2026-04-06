@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useMeals } from "@/hooks/useMeals";
 import { usePantry } from "@/hooks/usePantry";
@@ -12,7 +12,6 @@ import {
   RefreshCw,
   Plus,
   Trash2,
-  PackageCheck,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
@@ -30,7 +29,7 @@ export function ListaDeCompras() {
   const weekId = getWeekId(currentDate);
 
   const { meals } = useMeals(user?.uid);
-  const { availableSet, markManyAvailable } = usePantry(user?.uid);
+  const { availableSet } = usePantry(user?.uid);
   const { plan } = useMenuPlan(user?.uid, weekId);
   const { list, generateList, toggleItem, addItem, removeItem } =
     useShoppingList(user?.uid, weekId);
@@ -46,16 +45,6 @@ export function ListaDeCompras() {
     if (!newItem.trim()) return;
     addItem(newItem);
     setNewItem("");
-  };
-
-  const checkedItems = useMemo(
-    () => list?.items.filter((i) => i.checked).map((i) => i.name) ?? [],
-    [list],
-  );
-
-  const handleAddToPantry = async () => {
-    if (checkedItems.length === 0) return;
-    await markManyAvailable(checkedItems);
   };
 
   return (
@@ -87,12 +76,6 @@ export function ListaDeCompras() {
           <RefreshCw className="h-4 w-4" />
           Generar del menú
         </Button>
-        {checkedItems.length > 0 && (
-          <Button variant="primary" className="flex-1" onClick={handleAddToPantry}>
-            <PackageCheck className="h-4 w-4" />
-            A despensa ({checkedItems.length})
-          </Button>
-        )}
       </div>
 
       <div className="flex gap-2">

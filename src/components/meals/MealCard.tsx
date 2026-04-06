@@ -52,7 +52,9 @@ export function MealCard({
       </div>
       {meal.ingredients.length > 0 && (
         <p className="mt-2 text-xs text-muted-foreground">
-          {meal.ingredients.join(", ")}
+          {meal.ingredients
+            .map((i) => (i.amount ? `${i.name} ${i.amount}${i.unit}` : i.name))
+            .join(", ")}
         </p>
       )}
     </div>

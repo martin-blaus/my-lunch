@@ -11,7 +11,7 @@ import {
   orderBy,
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
-import type { PantryItem, IngredientCategory } from "@/lib/types";
+import type { PantryItem, IngredientCategory, MealIngredient, Unit } from "@/lib/types";
 
 export function usePantry(userId: string | undefined) {
   const [items, setItems] = useState<PantryItem[]>([]);
@@ -34,34 +34,38 @@ export function usePantry(userId: string | undefined) {
   }, [userId]);
 
   const addItem = useCallback(
-    (name: string, category: IngredientCategory) => {
+    (name: string, category: IngredientCategory, amount: number, unit: Unit) => {
       if (!userId) return;
       return addDoc(collection(db, "users", userId, "pantry"), {
         name: name.trim().toLowerCase(),
         category,
-        available: true,
+        amount,
+        unit,
         updatedAt: serverTimestamp(),
       });
     },
     [userId],
   );
 
-  const toggleAvailable = useCallback(
-    (item: PantryItem) => {
+  const adjustAmount = useCallback(
+    (itemId: string, delta: number) => {
       if (!userId) return;
-      return updateDoc(doc(db, "users", userId, "pantry", item.id), {
-        available: !item.available,
+      const item = items.find((i) => i.id === itemId);
+      if (!item) return;
+      const newAmount = Math.max(0, item.amount + delta);
+      return updateDoc(doc(db, "users", userId, "pantry", itemId), {
+        amount: newAmount,
         updatedAt: serverTimestamp(),
       });
     },
-    [userId],
+    [userId, items],
   );
 
-  const updateItem = useCallback(
-    (itemId: string, data: Partial<Omit<PantryItem, "id">>) => {
+  const setAmount = useCallback(
+    (itemId: string, amount: number) => {
       if (!userId) return;
       return updateDoc(doc(db, "users", userId, "pantry", itemId), {
-        ...data,
+        amount: Math.max(0, amount),
         updatedAt: serverTimestamp(),
       });
     },
@@ -76,35 +80,39 @@ export function usePantry(userId: string | undefined) {
     [userId],
   );
 
-  const markManyAvailable = useCallback(
-    (names: string[]) => {
+  const deductIngredients = useCallback(
+    (ingredients: MealIngredient[]) => {
       if (!userId) return;
-      const normalized = names.map((n) => n.trim().toLowerCase());
-      const promises = items
-        .filter((i) => normalized.includes(i.name) && !i.available)
-        .map((i) =>
-          updateDoc(doc(db, "users", userId, "pantry", i.id), {
-            available: true,
+      const promises: Promise<void>[] = [];
+      for (const ing of ingredients) {
+        if (!ing.amount) continue;
+        const pantryItem = items.find((i) => i.name === ing.name);
+        if (!pantryItem) continue;
+        const newAmount = Math.max(0, pantryItem.amount - ing.amount);
+        promises.push(
+          updateDoc(doc(db, "users", userId, "pantry", pantryItem.id), {
+            amount: newAmount,
             updatedAt: serverTimestamp(),
-          }),
+          }) as Promise<void>,
         );
+      }
       return Promise.all(promises);
     },
     [userId, items],
   );
 
   const availableSet = new Set(
-    items.filter((i) => i.available).map((i) => i.name),
+    items.filter((i) => i.amount > 0).map((i) => i.name),
   );
 
   return {
     items,
     loading,
     addItem,
-    toggleAvailable,
-    updateItem,
+    adjustAmount,
+    setAmount,
     deleteItem,
-    markManyAvailable,
+    deductIngredients,
     availableSet,
   };
 }

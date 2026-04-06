@@ -11,7 +11,7 @@ import {
   orderBy,
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
-import type { Meal } from "@/lib/types";
+import type { Meal, MealIngredient } from "@/lib/types";
 
 export function useMeals(userId: string | undefined) {
   const [meals, setMeals] = useState<Meal[]>([]);
@@ -36,7 +36,7 @@ export function useMeals(userId: string | undefined) {
   const addMeal = useCallback(
     (data: {
       name: string;
-      ingredients: string[];
+      ingredients: MealIngredient[];
       tags: string[];
     }) => {
       if (!userId) return;

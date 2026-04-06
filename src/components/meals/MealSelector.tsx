@@ -31,7 +31,7 @@ export function MealSelector({
 
   const canMakeWithPantry = (meal: Meal) =>
     meal.ingredients.length === 0 ||
-    meal.ingredients.every((i) => availableSet.has(i.toLowerCase()));
+    meal.ingredients.every((i) => availableSet.has(i.name));
 
   const filtered = useMemo(() => {
     let result = meals;
@@ -41,7 +41,7 @@ export function MealSelector({
       result = result.filter(
         (m) =>
           m.name.toLowerCase().includes(q) ||
-          m.ingredients.some((i) => i.includes(q))
+          m.ingredients.some((i) => i.name.includes(q)),
       );
     }
 
@@ -49,7 +49,7 @@ export function MealSelector({
       result = result.filter(
         (meal) =>
           meal.ingredients.length === 0 ||
-          meal.ingredients.every((i) => availableSet.has(i.toLowerCase()))
+          meal.ingredients.every((i) => availableSet.has(i.name)),
       );
     }
 
@@ -124,7 +124,7 @@ export function MealSelector({
                   </span>
                   {meal.ingredients.length > 0 && (
                     <p className="truncate text-xs text-muted-foreground">
-                      {meal.ingredients.join(", ")}
+                      {meal.ingredients.map((i) => i.name).join(", ")}
                     </p>
                   )}
                 </div>

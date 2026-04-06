@@ -39,8 +39,8 @@ export function useShoppingList(
           const meal = meals.find((m) => m.id === mealId);
           if (!meal) continue;
           for (const ing of meal.ingredients) {
-            if (!availableSet.has(ing.toLowerCase())) {
-              neededIngredients.add(ing.toLowerCase());
+            if (!availableSet.has(ing.name)) {
+              neededIngredients.add(ing.name);
             }
           }
         }

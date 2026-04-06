@@ -26,7 +26,7 @@ export function MenuSemanal() {
   const weekDates = useMemo(() => getWeekDates(currentDate), [currentDate]);
 
   const { meals, updateMeal } = useMeals(user?.uid);
-  const { availableSet } = usePantry(user?.uid);
+  const { availableSet, deductIngredients } = usePantry(user?.uid);
   const { plan, setSlot, clearSlot } = useMenuPlan(user?.uid, weekId);
   const [selectorOpen, setSelectorOpen] = useState(false);
   const [activeDay, setActiveDay] = useState<DayKey>("lun");
@@ -50,7 +50,7 @@ export function MenuSemanal() {
     if (!meal) return true;
     return (
       meal.ingredients.length === 0 ||
-      meal.ingredients.every((i) => availableSet.has(i.toLowerCase()))
+      meal.ingredients.every((i) => availableSet.has(i.name))
     );
   };
 
@@ -130,6 +130,7 @@ export function MenuSemanal() {
           const meal = mealMap.get(mealId);
           if (meal) {
             updateMeal(mealId, { lastCookedAt: serverTimestamp() as never });
+            deductIngredients(meal.ingredients);
           }
         }}
         onClear={() => clearSlot(activeDay, activeSlot)}
