@@ -7,6 +7,7 @@ import { useShoppingList } from "@/hooks/useShoppingList";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { PageLoader } from "@/components/ui/PageLoader";
 import {
   ShoppingCart,
   RefreshCw,
@@ -31,7 +32,7 @@ export function ListaDeCompras() {
   const { meals } = useMeals(user?.uid);
   const { availableSet } = usePantry(user?.uid);
   const { plan } = useMenuPlan(user?.uid, weekId);
-  const { list, generateList, toggleItem, addItem, removeItem } =
+  const { list, loading, generateList, toggleItem, addItem, removeItem } =
     useShoppingList(user?.uid, weekId);
 
   const [newItem, setNewItem] = useState("");
@@ -46,6 +47,8 @@ export function ListaDeCompras() {
     addItem(newItem);
     setNewItem("");
   };
+
+  if (loading) return <PageLoader />;
 
   return (
     <div className="flex flex-col gap-4 p-4">

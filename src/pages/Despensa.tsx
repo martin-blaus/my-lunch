@@ -8,6 +8,7 @@ import { AutocompleteInput } from "@/components/ui/AutocompleteInput";
 import { Badge } from "@/components/ui/Badge";
 import { Select } from "@/components/ui/Select";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { Plus, Search, Warehouse, Trash2, Minus } from "lucide-react";
 import {
   INGREDIENT_CATEGORIES,
@@ -19,7 +20,7 @@ import { cn, normalizeIngredient } from "@/lib/utils";
 
 export function Despensa() {
   const { user } = useAuth();
-  const { items, addItem, adjustAmount, setAmount, deleteItem } = usePantry(user?.uid);
+  const { items, loading, addItem, adjustAmount, setAmount, deleteItem } = usePantry(user?.uid);
   const [showForm, setShowForm] = useState(false);
   const [newName, setNewName] = useState("");
   const [newCategory, setNewCategory] = useState<IngredientCategory>("otros");
@@ -61,6 +62,8 @@ export function Despensa() {
     setNewUnit("unidades");
     setShowForm(false);
   };
+
+  if (loading) return <PageLoader />;
 
   return (
     <div className="flex flex-col gap-4 p-4">

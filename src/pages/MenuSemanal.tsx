@@ -5,6 +5,7 @@ import { usePantry } from "@/hooks/usePantry";
 import { useMenuPlan } from "@/hooks/useMenuPlan";
 import { MealSelector } from "@/components/meals/MealSelector";
 import { Button } from "@/components/ui/Button";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { ChevronLeft, ChevronRight, LogOut } from "lucide-react";
 import {
   getWeekId,
@@ -25,9 +26,9 @@ export function MenuSemanal() {
   const weekId = getWeekId(currentDate);
   const weekDates = useMemo(() => getWeekDates(currentDate), [currentDate]);
 
-  const { meals, updateMeal } = useMeals(user?.uid);
-  const { availableSet, deductIngredients } = usePantry(user?.uid);
-  const { plan, setSlot, clearSlot } = useMenuPlan(user?.uid, weekId);
+  const { meals, loading: mealsLoading, updateMeal } = useMeals(user?.uid);
+  const { availableSet, deductIngredients, loading: pantryLoading } = usePantry(user?.uid);
+  const { plan, loading: planLoading, setSlot, clearSlot } = useMenuPlan(user?.uid, weekId);
   const [selectorOpen, setSelectorOpen] = useState(false);
   const [activeDay, setActiveDay] = useState<DayKey>("lun");
   const [activeSlot, setActiveSlot] = useState<"almuerzo" | "cena">("almuerzo");
@@ -53,6 +54,8 @@ export function MenuSemanal() {
       meal.ingredients.every((i) => availableSet.has(i.name))
     );
   };
+
+  if (mealsLoading || pantryLoading || planLoading) return <PageLoader />;
 
   return (
     <div className="flex flex-col gap-4 p-4">

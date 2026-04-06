@@ -8,13 +8,14 @@ import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { Plus, Search, UtensilsCrossed } from "lucide-react";
 import type { Meal, MealIngredient } from "@/lib/types";
 import { usePantry } from "@/hooks/usePantry";
 
 export function MisComidas() {
   const { user } = useAuth();
-  const { meals, addMeal, updateMeal, deleteMeal, toggleFavorite } = useMeals(
+  const { meals, loading, addMeal, updateMeal, deleteMeal, toggleFavorite } = useMeals(
     user?.uid,
   );
   const [showForm, setShowForm] = useState(false);
@@ -60,6 +61,8 @@ export function MisComidas() {
     setShowForm(false);
     setEditing(null);
   };
+
+  if (loading) return <PageLoader />;
 
   return (
     <div className="flex flex-col gap-4 p-4">
