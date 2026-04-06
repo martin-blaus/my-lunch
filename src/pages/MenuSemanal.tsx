@@ -3,11 +3,9 @@ import { useAuth } from "@/hooks/useAuth";
 import { useMeals } from "@/hooks/useMeals";
 import { usePantry } from "@/hooks/usePantry";
 import { useMenuPlan } from "@/hooks/useMenuPlan";
-import { useHistory } from "@/hooks/useHistory";
 import { MealSelector } from "@/components/meals/MealSelector";
 import { Button } from "@/components/ui/Button";
 import { ChevronLeft, ChevronRight, LogOut } from "lucide-react";
-import { format } from "date-fns";
 import {
   getWeekId,
   getWeekDates,
@@ -19,7 +17,6 @@ import {
   type DayKey,
 } from "@/lib/utils";
 import { cn } from "@/lib/utils";
-import type { MealCategory } from "@/lib/types";
 import { serverTimestamp } from "firebase/firestore";
 
 export function MenuSemanal() {
@@ -31,8 +28,6 @@ export function MenuSemanal() {
   const { meals, updateMeal } = useMeals(user?.uid);
   const { availableSet } = usePantry(user?.uid);
   const { plan, setSlot, clearSlot } = useMenuPlan(user?.uid, weekId);
-  const { logMeal } = useHistory(user?.uid);
-
   const [selectorOpen, setSelectorOpen] = useState(false);
   const [activeDay, setActiveDay] = useState<DayKey>("lun");
   const [activeSlot, setActiveSlot] = useState<"almuerzo" | "cena">("almuerzo");
@@ -58,9 +53,6 @@ export function MenuSemanal() {
       meal.ingredients.every((i) => availableSet.has(i.toLowerCase()))
     );
   };
-
-  const slotFilter: MealCategory =
-    activeSlot === "almuerzo" ? "almuerzo" : "cena";
 
   return (
     <div className="flex flex-col gap-4 p-4">
@@ -135,18 +127,14 @@ export function MenuSemanal() {
         onClose={() => setSelectorOpen(false)}
         onSelect={(mealId) => {
           setSlot(activeDay, activeSlot, mealId);
-          const dayIndex = DAY_KEYS.indexOf(activeDay);
-          const dateStr = format(weekDates[dayIndex], "yyyy-MM-dd");
           const meal = mealMap.get(mealId);
           if (meal) {
-            logMeal(mealId, meal.name, dateStr, activeSlot);
             updateMeal(mealId, { lastCookedAt: serverTimestamp() as never });
           }
         }}
         onClear={() => clearSlot(activeDay, activeSlot)}
         meals={meals}
         availableSet={availableSet}
-        slotFilter={slotFilter}
         currentMealId={plan?.days[activeDay]?.[activeSlot]}
       />
     </div>
@@ -168,7 +156,7 @@ function SlotButton({
     <button
       onClick={onClick}
       className={cn(
-        "flex flex-col items-start gap-0.5 rounded-[6px] border border-dashed border-border bg-[#F8F9FA] p-2 text-left transition-all duration-150 hover:bg-muted hover:shadow-sm",
+        "flex flex-col items-start gap-0.5 rounded-[6px] border border-dashed border-border bg-background p-2 text-left transition-all duration-150 hover:bg-muted hover:shadow-sm",
         mealName && "border-solid border-border bg-white",
       )}
     >

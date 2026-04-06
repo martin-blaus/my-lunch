@@ -4,21 +4,12 @@ import type { DayKey } from "./utils";
 export interface Meal {
   id: string;
   name: string;
-  categories: MealCategory[];
   ingredients: string[];
   tags: string[];
   isFavorite: boolean;
   lastCookedAt: Timestamp | null;
   createdAt: Timestamp;
 }
-
-export type MealCategory = "almuerzo" | "cena" | "ambas";
-
-export const MEAL_CATEGORY_LABELS: Record<MealCategory, string> = {
-  almuerzo: "Almuerzo",
-  cena: "Cena",
-  ambas: "Ambas",
-};
 
 export interface PantryItem {
   id: string;

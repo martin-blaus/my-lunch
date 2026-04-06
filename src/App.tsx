@@ -17,9 +17,6 @@ const Despensa = lazy(() =>
 const ListaDeCompras = lazy(() =>
   import("@/pages/ListaDeCompras").then((m) => ({ default: m.ListaDeCompras })),
 );
-const Historial = lazy(() =>
-  import("@/pages/Historial").then((m) => ({ default: m.Historial })),
-);
 
 function Spinner() {
   return (
@@ -48,7 +45,6 @@ export default function App() {
                 <Route path="/comidas" element={<MisComidas />} />
                 <Route path="/despensa" element={<Despensa />} />
                 <Route path="/compras" element={<ListaDeCompras />} />
-                <Route path="/historial" element={<Historial />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Route>
             </Routes>

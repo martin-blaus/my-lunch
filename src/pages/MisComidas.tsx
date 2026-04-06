@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Plus, Search, UtensilsCrossed } from "lucide-react";
-import type { Meal, MealCategory } from "@/lib/types";
+import type { Meal } from "@/lib/types";
+import { useIngredients } from "@/hooks/useIngredients";
 
 export function MisComidas() {
   const { user } = useAuth();
@@ -20,6 +21,8 @@ export function MisComidas() {
   const [editing, setEditing] = useState<Meal | null>(null);
   const [search, setSearch] = useState("");
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
+
+  const allIngredients = useIngredients(meals);
 
   const allTags = useMemo(() => {
     const set = new Set<string>();
@@ -45,7 +48,6 @@ export function MisComidas() {
 
   const handleSubmit = async (data: {
     name: string;
-    categories: MealCategory[];
     ingredients: string[];
     tags: string[];
   }) => {
@@ -137,6 +139,7 @@ export function MisComidas() {
       >
         <MealForm
           initial={editing ?? undefined}
+          knownIngredients={allIngredients}
           onSubmit={handleSubmit}
           onCancel={() => {
             setShowForm(false);

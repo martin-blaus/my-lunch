@@ -4,7 +4,6 @@ import {
   UtensilsCrossed,
   Warehouse,
   ShoppingCart,
-  BarChart3,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +12,6 @@ const tabs = [
   { to: "/comidas", icon: UtensilsCrossed, label: "Comidas" },
   { to: "/despensa", icon: Warehouse, label: "Despensa" },
   { to: "/compras", icon: ShoppingCart, label: "Compras" },
-  { to: "/historial", icon: BarChart3, label: "Historial" },
 ] as const;
 
 export function BottomNav() {

@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/Input";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Search, Sparkles, Heart } from "lucide-react";
-import type { Meal, MealCategory } from "@/lib/types";
+import type { Meal } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 interface MealSelectorProps {
@@ -14,7 +14,6 @@ interface MealSelectorProps {
   onClear: () => void;
   meals: Meal[];
   availableSet: Set<string>;
-  slotFilter?: MealCategory;
   currentMealId?: string | null;
 }
 
@@ -25,7 +24,6 @@ export function MealSelector({
   onClear,
   meals,
   availableSet,
-  slotFilter,
   currentMealId,
 }: MealSelectorProps) {
   const [search, setSearch] = useState("");
@@ -38,30 +36,28 @@ export function MealSelector({
   const filtered = useMemo(() => {
     let result = meals;
 
-    if (slotFilter && slotFilter !== "ambas") {
-      result = result.filter(
-        (m) => m.categories.includes(slotFilter) || m.categories.includes("ambas"),
-      );
-    }
-
     if (search) {
       const q = search.toLowerCase();
       result = result.filter(
         (m) =>
           m.name.toLowerCase().includes(q) ||
-          m.ingredients.some((i) => i.includes(q)),
+          m.ingredients.some((i) => i.includes(q))
       );
     }
 
     if (onlyAvailable) {
-      result = result.filter(canMakeWithPantry);
+      result = result.filter(
+        (meal) =>
+          meal.ingredients.length === 0 ||
+          meal.ingredients.every((i) => availableSet.has(i.toLowerCase()))
+      );
     }
 
     return result.sort((a, b) => {
       if (a.isFavorite !== b.isFavorite) return a.isFavorite ? -1 : 1;
       return a.name.localeCompare(b.name);
     });
-  }, [meals, search, onlyAvailable, slotFilter, availableSet]);
+  }, [meals, search, onlyAvailable, availableSet]);
 
   return (
     <Dialog open={open} onClose={onClose} title="Elegir comida">
@@ -111,18 +107,21 @@ export function MealSelector({
                   onClose();
                 }}
                 className={cn(
-                  "flex items-center gap-3 rounded-[6px] border border-border bg-white px-3 py-2.5 text-left transition-all duration-150 hover:bg-[#F8F9FA] hover:shadow-sm",
-                  meal.id === currentMealId && "border-primary bg-[#EFF6FF]",
+                  "flex items-center gap-3 rounded-[6px] border border-border bg-white px-3 py-2.5 text-left transition-all duration-150 hover:bg-background hover:shadow-sm",
+                  meal.id === currentMealId &&
+                    "border-primary bg-primary-subtle"
                 )}
               >
                 <span
                   className={cn(
                     "h-2.5 w-2.5 shrink-0 rounded-full",
-                    available ? "bg-success" : "bg-warning",
+                    available ? "bg-success" : "bg-warning"
                   )}
                 />
                 <div className="min-w-0 flex-1">
-                  <span className="text-sm font-medium text-foreground">{meal.name}</span>
+                  <span className="text-sm font-medium text-foreground">
+                    {meal.name}
+                  </span>
                   {meal.ingredients.length > 0 && (
                     <p className="truncate text-xs text-muted-foreground">
                       {meal.ingredients.join(", ")}

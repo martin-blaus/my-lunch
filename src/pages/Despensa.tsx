@@ -1,8 +1,11 @@
 import { useState, useMemo } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { usePantry } from "@/hooks/usePantry";
+import { useMeals } from "@/hooks/useMeals";
+import { useIngredients } from "@/hooks/useIngredients";
 import { Dialog } from "@/components/ui/Dialog";
 import { Input } from "@/components/ui/Input";
+import { AutocompleteInput } from "@/components/ui/AutocompleteInput";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Select } from "@/components/ui/Select";
@@ -17,6 +20,9 @@ import { cn } from "@/lib/utils";
 export function Despensa() {
   const { user } = useAuth();
   const { items, addItem, toggleAvailable, deleteItem } = usePantry(user?.uid);
+  const { meals } = useMeals(user?.uid);
+  const allIngredients = useIngredients(meals);
+  const existingNames = new Set(items.map((i) => i.name));
   const [showForm, setShowForm] = useState(false);
   const [newName, setNewName] = useState("");
   const [newCategory, setNewCategory] = useState<IngredientCategory>("otros");
@@ -167,14 +173,15 @@ export function Despensa() {
         <div className="flex flex-col gap-4">
           <div>
             <label className="mb-1 block text-sm font-medium text-foreground">Nombre</label>
-            <Input
+            <AutocompleteInput
               value={newName}
-              onChange={(e) => setNewName(e.target.value)}
+              onChange={setNewName}
+              onConfirm={(val) => {
+                setNewName(val);
+              }}
+              suggestions={allIngredients.filter((s) => !existingNames.has(s))}
               placeholder="Ej: pollo"
               autoFocus
-              onKeyDown={(e) => {
-                if (e.key === "Enter") handleAdd();
-              }}
             />
           </div>
           <div>
