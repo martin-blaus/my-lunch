@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Plus, Search, UtensilsCrossed } from "lucide-react";
 import type { Meal } from "@/lib/types";
-import { useIngredients } from "@/hooks/useIngredients";
+import { usePantry } from "@/hooks/usePantry";
 
 export function MisComidas() {
   const { user } = useAuth();
@@ -22,7 +22,8 @@ export function MisComidas() {
   const [search, setSearch] = useState("");
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
-  const allIngredients = useIngredients(meals);
+  const { items: pantryItems } = usePantry(user?.uid);
+  const allIngredients = pantryItems.map((i) => i.name).sort();
 
   const allTags = useMemo(() => {
     const set = new Set<string>();
