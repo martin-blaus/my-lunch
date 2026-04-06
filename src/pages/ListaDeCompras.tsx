@@ -60,9 +60,9 @@ export function ListaDeCompras() {
 
   return (
     <div className="flex flex-col gap-4 p-4">
-      <h1 className="text-xl font-bold">Lista de Compras</h1>
+      <h1 className="text-xl font-bold text-foreground">Lista de Compras</h1>
 
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between rounded-[8px] bg-white p-2 shadow-sm">
         <Button
           variant="ghost"
           size="icon"
@@ -70,7 +70,7 @@ export function ListaDeCompras() {
         >
           <ChevronLeft className="h-5 w-5" />
         </Button>
-        <span className="text-sm font-medium capitalize">
+        <span className="text-sm font-medium capitalize text-foreground">
           {formatWeekRange(currentDate)}
         </span>
         <Button
@@ -120,12 +120,12 @@ export function ListaDeCompras() {
           {list.items.map((item, i) => (
             <div
               key={`${item.name}-${i}`}
-              className="flex items-center gap-3 rounded-(--radius) border px-3 py-2"
+              className="flex items-center gap-3 rounded-[6px] border border-border bg-white px-3 py-2 transition-colors duration-150 hover:bg-background"
             >
               <button
                 onClick={() => toggleItem(i)}
                 className={cn(
-                  "h-5 w-5 shrink-0 rounded border-2 transition-colors",
+                  "h-5 w-5 shrink-0 rounded border-2 transition-colors duration-150",
                   item.checked
                     ? "border-primary bg-primary"
                     : "border-muted-foreground",
@@ -150,7 +150,7 @@ export function ListaDeCompras() {
               </span>
               <button
                 onClick={() => removeItem(i)}
-                className="p-1 text-muted-foreground hover:text-destructive"
+                className="rounded-[6px] p-1 text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-destructive"
               >
                 <Trash2 className="h-4 w-4" />
               </button>

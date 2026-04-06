@@ -3,7 +3,7 @@ import { BottomNav } from "./BottomNav";
 
 export function AppShell() {
   return (
-    <div className="mx-auto min-h-dvh max-w-lg pb-20">
+    <div className="mx-auto min-h-dvh max-w-lg bg-background pb-20">
       <Outlet />
       <BottomNav />
     </div>

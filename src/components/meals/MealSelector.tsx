@@ -111,18 +111,18 @@ export function MealSelector({
                   onClose();
                 }}
                 className={cn(
-                  "flex items-center gap-3 rounded-(--radius) border px-3 py-2.5 text-left transition-colors hover:bg-accent",
-                  meal.id === currentMealId && "border-primary bg-primary/5",
+                  "flex items-center gap-3 rounded-[6px] border border-border bg-white px-3 py-2.5 text-left transition-all duration-150 hover:bg-[#F8F9FA] hover:shadow-sm",
+                  meal.id === currentMealId && "border-primary bg-[#EFF6FF]",
                 )}
               >
                 <span
                   className={cn(
                     "h-2.5 w-2.5 shrink-0 rounded-full",
-                    available ? "bg-green-500" : "bg-warning",
+                    available ? "bg-success" : "bg-warning",
                   )}
                 />
                 <div className="min-w-0 flex-1">
-                  <span className="text-sm font-medium">{meal.name}</span>
+                  <span className="text-sm font-medium text-foreground">{meal.name}</span>
                   {meal.ingredients.length > 0 && (
                     <p className="truncate text-xs text-muted-foreground">
                       {meal.ingredients.join(", ")}

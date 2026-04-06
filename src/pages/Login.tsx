@@ -25,12 +25,12 @@ export function Login() {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center px-6">
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-white px-6">
       <div className="mb-8 flex flex-col items-center gap-2">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary shadow-lg shadow-primary/20">
           <UtensilsCrossed className="h-8 w-8 text-primary-foreground" />
         </div>
-        <h1 className="text-2xl font-bold">My Lunch</h1>
+        <h1 className="text-2xl font-bold text-foreground">My Lunch</h1>
         <p className="text-sm text-muted-foreground">
           Planificá tus comidas de la semana
         </p>

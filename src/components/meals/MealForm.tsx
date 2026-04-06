@@ -60,7 +60,7 @@ export function MealForm({ initial, onSubmit, onCancel }: MealFormProps) {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div>
-        <label className="mb-1 block text-sm font-medium">Nombre</label>
+        <label className="mb-1 block text-sm font-medium text-foreground">Nombre</label>
         <Input
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -71,7 +71,7 @@ export function MealForm({ initial, onSubmit, onCancel }: MealFormProps) {
       </div>
 
       <div>
-        <label className="mb-1 block text-sm font-medium">Categoría</label>
+        <label className="mb-1 block text-sm font-medium text-foreground">Categoría</label>
         <div className="flex gap-2">
           {(Object.keys(MEAL_CATEGORY_LABELS) as MealCategory[]).map((cat) => (
             <Badge
@@ -86,7 +86,7 @@ export function MealForm({ initial, onSubmit, onCancel }: MealFormProps) {
       </div>
 
       <div>
-        <label className="mb-1 block text-sm font-medium">Ingredientes</label>
+        <label className="mb-1 block text-sm font-medium text-foreground">Ingredientes</label>
         <div className="flex gap-2">
           <Input
             value={ingredientInput}
@@ -121,7 +121,7 @@ export function MealForm({ initial, onSubmit, onCancel }: MealFormProps) {
       </div>
 
       <div>
-        <label className="mb-1 block text-sm font-medium">Tags</label>
+        <label className="mb-1 block text-sm font-medium text-foreground">Tags</label>
         <div className="flex gap-2">
           <Input
             value={tagInput}

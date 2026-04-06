@@ -53,7 +53,7 @@ export function Despensa() {
   return (
     <div className="flex flex-col gap-4 p-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold">Despensa</h1>
+        <h1 className="text-xl font-bold text-foreground">Despensa</h1>
         <Button size="sm" onClick={() => setShowForm(true)}>
           <Plus className="h-4 w-4" /> Agregar
         </Button>
@@ -109,19 +109,19 @@ export function Despensa() {
           {INGREDIENT_CATEGORIES.filter(({ value }) => grouped[value]).map(
             ({ value, label }) => (
               <div key={value}>
-                <h2 className="mb-2 text-sm font-semibold text-muted-foreground uppercase">
+                <h2 className="mb-2 text-[12px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">
                   {label}
                 </h2>
                 <div className="flex flex-col gap-1">
                   {grouped[value].map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center gap-3 rounded-(--radius) border px-3 py-2"
+                      className="flex items-center gap-3 rounded-[6px] border border-border bg-white px-3 py-2 transition-colors duration-150 hover:bg-background"
                     >
                       <button
                         onClick={() => toggleAvailable(item)}
                         className={cn(
-                          "h-5 w-5 shrink-0 rounded-full border-2 transition-colors",
+                          "h-5 w-5 shrink-0 rounded-full border-2 transition-colors duration-150",
                           item.available
                             ? "border-primary bg-primary"
                             : "border-muted-foreground",
@@ -146,7 +146,7 @@ export function Despensa() {
                       </span>
                       <button
                         onClick={() => deleteItem(item.id)}
-                        className="p-1 text-muted-foreground hover:text-destructive"
+                        className="rounded-[6px] p-1 text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-destructive"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -166,7 +166,7 @@ export function Despensa() {
       >
         <div className="flex flex-col gap-4">
           <div>
-            <label className="mb-1 block text-sm font-medium">Nombre</label>
+            <label className="mb-1 block text-sm font-medium text-foreground">Nombre</label>
             <Input
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
@@ -178,7 +178,7 @@ export function Despensa() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium">Categoría</label>
+            <label className="mb-1 block text-sm font-medium text-foreground">Categoría</label>
             <Select
               value={newCategory}
               onChange={(e) =>

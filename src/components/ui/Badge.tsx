@@ -8,9 +8,9 @@ interface BadgeProps {
 }
 
 const variants: Record<string, string> = {
-  default: "bg-primary text-primary-foreground",
-  secondary: "bg-secondary text-secondary-foreground",
-  outline: "border text-foreground",
+  default: "bg-primary-subtle text-primary",
+  secondary: "bg-muted text-muted-foreground",
+  outline: "border border-border text-foreground bg-white",
 };
 
 export function Badge({
@@ -23,8 +23,8 @@ export function Badge({
     <span
       onClick={onClick}
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors",
-        onClick && "cursor-pointer",
+        "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium transition-colors duration-150",
+        onClick && "cursor-pointer hover:opacity-80",
         variants[variant],
         className,
       )}

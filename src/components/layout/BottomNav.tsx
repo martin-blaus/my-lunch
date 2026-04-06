@@ -18,7 +18,7 @@ const tabs = [
 
 export function BottomNav() {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t bg-card safe-bottom">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-white safe-bottom">
       <div className="mx-auto flex max-w-lg">
         {tabs.map(({ to, icon: Icon, label }) => (
           <NavLink
@@ -27,10 +27,10 @@ export function BottomNav() {
             end={to === "/"}
             className={({ isActive }) =>
               cn(
-                "flex flex-1 flex-col items-center gap-0.5 py-2 text-xs transition-colors",
+                "flex flex-1 flex-col items-center gap-0.5 py-2 text-xs transition-colors duration-150",
                 isActive
                   ? "text-primary font-semibold"
-                  : "text-muted-foreground",
+                  : "text-muted-foreground hover:text-foreground",
               )
             }
           >

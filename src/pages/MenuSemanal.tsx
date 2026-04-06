@@ -65,17 +65,17 @@ export function MenuSemanal() {
   return (
     <div className="flex flex-col gap-4 p-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold">Menú Semanal</h1>
+        <h1 className="text-xl font-bold text-foreground">Menú Semanal</h1>
         <button
           onClick={signOut}
-          className="p-2 text-muted-foreground hover:text-foreground"
+          className="rounded-[6px] p-2 text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
           title="Cerrar sesión"
         >
           <LogOut className="h-5 w-5" />
         </button>
       </div>
 
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between rounded-[8px] bg-white p-2 shadow-sm">
         <Button
           variant="ghost"
           size="icon"
@@ -83,7 +83,7 @@ export function MenuSemanal() {
         >
           <ChevronLeft className="h-5 w-5" />
         </Button>
-        <span className="text-sm font-medium capitalize">
+        <span className="text-sm font-medium capitalize text-foreground">
           {formatWeekRange(currentDate)}
         </span>
         <Button
@@ -106,9 +106,9 @@ export function MenuSemanal() {
           return (
             <div
               key={dayKey}
-              className="rounded-(--radius) border bg-card p-3"
+              className="rounded-[8px] border border-border bg-white p-3"
             >
-              <div className="mb-2 text-xs font-semibold uppercase text-muted-foreground">
+              <div className="mb-2 text-[12px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">
                 {formatDayShort(weekDates[i])}
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -168,16 +168,16 @@ function SlotButton({
     <button
       onClick={onClick}
       className={cn(
-        "flex flex-col items-start gap-0.5 rounded-(--radius) border border-dashed p-2 text-left transition-colors hover:bg-accent",
-        mealName && "border-solid",
+        "flex flex-col items-start gap-0.5 rounded-[6px] border border-dashed border-border bg-[#F8F9FA] p-2 text-left transition-all duration-150 hover:bg-muted hover:shadow-sm",
+        mealName && "border-solid border-border bg-white",
       )}
     >
-      <span className="flex items-center gap-1.5 text-[10px] uppercase text-muted-foreground">
+      <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-muted-foreground">
         {mealName && (
           <span
             className={cn(
               "h-2 w-2 rounded-full",
-              available ? "bg-green-500" : "bg-warning",
+              available ? "bg-success" : "bg-warning",
             )}
           />
         )}
